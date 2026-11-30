@@ -43,18 +43,30 @@ const SUBJECTS = {
     topics: [
       { n: "Introduction to Accounting", d: "Meaning, objectives, users, branches of accounting", p: "HIGH" },
       { n: "Accounting Principles", d: "Concepts, conventions, business entity, going concern, consistency", p: "HIGH" },
+      { n: "Accounting Standards", d: "Theoretical framework, accounting policies, contingent liabilities, AS and Ind AS", p: "MEDIUM" },
       { n: "Accounting Equation", d: "Assets = Liabilities + Capital", p: "HIGH" },
       { n: "Debit and Credit", d: "Golden rules, types of accounts", p: "HIGH" },
       { n: "Journal Entries", d: "Recording transactions, narration", p: "HIGH" },
+      { n: "Subsidiary Books", d: "Purchases, sales and returns books, journal proper", p: "MEDIUM" },
       { n: "Ledger", d: "Posting and balancing ledger accounts", p: "HIGH" },
       { n: "Trial Balance", d: "Purpose, preparation, errors", p: "HIGH" },
+      { n: "Rectification of Errors", d: "Types of errors, rectification entries", p: "HIGH" },
+      { n: "Suspense Account", d: "Opening and clearing a suspense account", p: "MEDIUM" },
       { n: "Cash Book", d: "Single, double and triple column basics", p: "MEDIUM" },
       { n: "Bank Reconciliation", d: "Causes of differences, BRS calculations", p: "HIGH" },
       { n: "Depreciation", d: "Straight-line and written-down value methods", p: "HIGH" },
+      { n: "Capital and Revenue", d: "Capital vs revenue expenditure and receipts", p: "HIGH" },
       { n: "Inventory", d: "FIFO, weighted average, inventory valuation", p: "MEDIUM" },
       { n: "Final Accounts", d: "Trading account, P&L account, balance sheet", p: "HIGH" },
+      { n: "Outstanding and Prepaid Expenses", d: "Year-end adjustments in final accounts", p: "HIGH" },
+      { n: "Accrued and Unearned Income", d: "Year-end adjustments in final accounts", p: "HIGH" },
+      { n: "Bad Debts and Provision for Doubtful Debts", d: "Writing off bad debts, creating a provision", p: "HIGH" },
+      { n: "Provisions and Reserves", d: "Differences, types of reserves", p: "MEDIUM" },
       { n: "Bills of Exchange", d: "Parties, acceptance, maturity, dishonour", p: "MEDIUM" },
-      { n: "Partnership Accounts", d: "Profit sharing, goodwill, admission basics", p: "EXTRA" }
+      { n: "Partnership Accounts", d: "Profit sharing, goodwill, admission basics", p: "EXTRA" },
+      { n: "Not-for-Profit Organisations", d: "Receipts & payments, income & expenditure account", p: "EXTRA" },
+      { n: "Incomplete Records", d: "Single entry system, statement of affairs", p: "EXTRA" },
+      { n: "Company Accounts", d: "Shares, issue at par and premium, forfeiture basics", p: "EXTRA" }
     ],
     lessons: [
       {
@@ -71,6 +83,23 @@ const SUBJECTS = {
         examples: [
           { q: "The owner takes ₹5,000 from the business for personal use. Why is this recorded as drawings and not as a business expense?", a: "Because of the <b>business entity concept</b>: the owner and the business are separate. Money taken by the owner reduces capital (drawings). It is not a business expense." },
           { q: "Closing stock cost ₹40,000, but its market value has fallen to ₹35,000. At what value should it be shown?", a: "<b>₹35,000.</b> Under prudence, stock is valued at cost or net realisable value, whichever is lower." }
+        ]
+      },
+      {
+        title: "Accounting Standards & Theoretical Framework",
+        explain: "Accounting Standards are written rules issued by an expert body so that every business prepares its accounts in the same way. This makes financial statements reliable and comparable. In India, the Accounting Standards Board of the ICAI formulates Accounting Standards (AS), and the Central Government notifies them for companies. The theoretical framework also covers how items are measured, which accounting policies a business chooses, and how uncertain items such as contingent liabilities are treated.",
+        terms: [
+          "<b>Fundamental accounting assumptions (AS 1):</b> going concern, consistency and accrual. If they are followed, no disclosure is needed. If any one is not followed, this must be disclosed",
+          "<b>Accounting policies:</b> the specific methods a business chooses, e.g. SLM or WDV for depreciation, FIFO or weighted average for inventory. Main considerations when choosing them: prudence, substance over form and materiality",
+          "<b>Accounting estimates:</b> judgements about uncertain amounts, e.g. the useful life of an asset or the provision for doubtful debts",
+          "<b>Measurement bases:</b> historical cost, current cost, realisable (settlement) value and present value",
+          "<b>Contingent liability:</b> a possible obligation that depends on an uncertain future event (e.g. a pending lawsuit, a guarantee given). It is shown as a note to the accounts, not recorded. <b>Contingent assets</b> are not recognised in the accounts",
+          "<b>IFRS</b> are global standards issued by the IASB. <b>Ind AS</b> are India's IFRS-converged standards, followed by listed and larger companies; other entities follow AS",
+          "Well-known standards: AS 1 (Disclosure of Accounting Policies), AS 2 (Valuation of Inventories), AS 10 (Property, Plant and Equipment), AS 29 (Provisions, Contingent Liabilities and Contingent Assets)"
+        ],
+        examples: [
+          { q: "A customer has sued the company for ₹2,00,000. The case is still in court and the outcome is uncertain. How is it treated?", a: "It is a <b>contingent liability</b>. It is not recorded as a liability in the books; it is disclosed as a note to the accounts." },
+          { q: "A business changes its inventory method from FIFO to weighted average every year without any good reason. Which concept does this break?", a: "<b>Consistency.</b> A policy should be changed only if a law or Accounting Standard requires it, or if the change gives a more appropriate presentation. Any change and its effect must be disclosed." }
         ]
       },
       {
@@ -102,6 +131,24 @@ const SUBJECTS = {
         ]
       },
       {
+        title: "Subsidiary Books & Cash Book",
+        explain: "In a large business, writing every transaction in one journal is slow. So similar transactions are recorded in separate books called subsidiary books (special journals). The total of each book is posted to the ledger periodically, which saves time and allows the work to be divided among different people.",
+        terms: [
+          "<b>Purchases book:</b> only credit purchases of goods meant for resale",
+          "<b>Sales book:</b> only credit sales of goods",
+          "<b>Purchases returns (returns outward) book:</b> goods returned to suppliers, supported by a debit note",
+          "<b>Sales returns (returns inward) book:</b> goods returned by customers, supported by a credit note",
+          "<b>Bills receivable book</b> and <b>bills payable book:</b> bills received and bills accepted",
+          "<b>Cash book:</b> all cash receipts and payments. Single column (cash only), double column (cash and bank, or cash and discount), triple column (cash, bank and discount). It works as both a journal and a ledger. An entry that affects both cash and bank (e.g. cash deposited into the bank) is a <b>contra entry</b>, marked 'C'",
+          "<b>Journal proper:</b> anything that doesn't fit the other books: opening, closing, adjustment and rectification entries, and credit purchase or sale of assets",
+          "Trade discount is not recorded in the books; cash discount is recorded (in the cash book)"
+        ],
+        examples: [
+          { q: "Where is each recorded? (a) Goods bought for cash ₹5,000 (b) Goods bought on credit from Mohan ₹8,000 (c) Machinery bought on credit from Ajay ₹20,000", a: "(a) <b>Cash book</b> (it is a cash transaction). (b) <b>Purchases book</b> (credit purchase of goods). (c) <b>Journal proper</b> (machinery is an asset, not goods for resale)." },
+          { q: "Goods with a list price of ₹10,000 are sold on credit to Neha at 10% trade discount. What amount is entered in the sales book?", a: "<b>₹9,000.</b> Trade discount is deducted on the invoice itself and is not recorded separately in the books." }
+        ]
+      },
+      {
         title: "Ledger & Trial Balance",
         explain: "After journalising, each entry is posted to the ledger, where all transactions of one account are collected in one place. Each account is then balanced. The trial balance lists all these balances to check that total debits equal total credits. A trial balance that agrees does NOT guarantee that there are no errors.",
         terms: [
@@ -113,6 +160,21 @@ const SUBJECTS = {
         examples: [
           { q: "A furniture purchase of ₹8,000 was debited to Purchases A/c. Will the trial balance agree?", a: "Yes. Both the debit and the credit were recorded with equal amounts. This is an <b>error of principle</b> (capital expenditure treated as revenue expenditure), which a trial balance cannot detect." },
           { q: "Cash A/c: debits total ₹45,000 and credits total ₹32,000. What is the balance?", a: "A <b>debit balance of ₹13,000</b>. It is written as 'By Balance c/d' on the smaller (credit) side so that both sides become equal." }
+        ]
+      },
+      {
+        title: "Rectification of Errors & Suspense Account",
+        explain: "Errors found in the books are corrected by passing a rectification entry, never by erasing or overwriting. Some errors stop the trial balance from agreeing; others don't. If the trial balance doesn't agree and the errors can't be found immediately, the difference is put into a temporary account called the suspense account, so that the final accounts can still be prepared. When the errors are found and corrected, the suspense account closes.",
+        terms: [
+          "<b>Types of errors:</b> omission (complete or partial), commission (wrong amount, wrong account, wrong side, wrong totalling or balancing), principle and compensating",
+          "<b>One-sided errors</b> affect only one account (e.g. wrong totalling, posting to one side only). They make the trial balance disagree and are rectified <b>through the suspense account</b>",
+          "<b>Two-sided errors</b> affect two accounts (e.g. error of principle, posting to the wrong account). They don't affect the trial balance and are rectified without the suspense account",
+          "Method: (1) What entry was made? (2) What entry should have been made? (3) Pass an entry that cancels the wrong part and records the correct part",
+          "If the debit side of the trial balance is short, the suspense account is shown on the debit side, and vice versa"
+        ],
+        examples: [
+          { q: "Furniture bought for ₹5,000 was debited to Purchases A/c. Rectify it.", a: "Furniture A/c Dr ₹5,000<br>&nbsp;&nbsp;&nbsp;To Purchases A/c ₹5,000<br>(Being furniture wrongly debited to Purchases A/c, now corrected.) This is an error of principle, so no suspense account is needed." },
+          { q: "The sales book was overcast (totalled too high) by ₹1,000. Rectify it.", a: "Sales A/c Dr ₹1,000<br>&nbsp;&nbsp;&nbsp;To Suspense A/c ₹1,000<br>(Being sales book overcast, now corrected.) Sales A/c was credited ₹1,000 too much, so we debit it. Only one account was wrong, so the other side goes to the suspense account." }
         ]
       },
       {
@@ -143,6 +205,22 @@ const SUBJECTS = {
         ]
       },
       {
+        title: "Capital & Revenue Expenditure and Receipts",
+        explain: "Every expense and receipt must be classified correctly as capital or revenue. Capital items affect the balance sheet; revenue items go to the Trading or P&L Account. A wrong classification is an error of principle, and it makes both the profit and the asset values wrong.",
+        terms: [
+          "<b>Capital expenditure:</b> buys or improves a fixed asset, or increases earning capacity. The benefit lasts more than one year (e.g. buying machinery, its installation, carriage on a new machine, extending a building)",
+          "<b>Revenue expenditure:</b> day-to-day running costs. The benefit is used up within the year (e.g. wages, rent, repairs, carriage on goods)",
+          "<b>Deferred revenue expenditure:</b> a large revenue expense whose benefit may last several years (e.g. a heavy advertising campaign). Under current Accounting Standards, such amounts are usually written off in the year they are incurred",
+          "<b>Capital receipts:</b> do not arise from normal business operations (e.g. capital introduced, loans taken, sale of a fixed asset). They affect the balance sheet",
+          "<b>Revenue receipts:</b> arise from normal operations (e.g. sale of goods, commission, interest or rent received). They are credited to the Trading or P&L Account",
+          "Repairs that only maintain an asset are revenue; overhauling a second-hand machine before its first use is capital"
+        ],
+        examples: [
+          { q: "A machine is bought for ₹1,00,000. ₹4,000 is paid for carriage and ₹6,000 for installation. A year later, ₹3,000 is spent on repairs. Classify each.", a: "Capital expenditure = 1,00,000 + 4,000 + 6,000 = <b>₹1,10,000</b> (the cost of the machine). Repairs of <b>₹3,000</b> are revenue expenditure (they only maintain the machine)." },
+          { q: "A trader receives ₹50,000 from selling old furniture and ₹80,000 from selling goods. Classify each receipt.", a: "₹50,000 from furniture is a <b>capital receipt</b> (sale of a fixed asset). ₹80,000 from goods is a <b>revenue receipt</b> (normal business operations)." }
+        ]
+      },
+      {
         title: "Final Accounts",
         explain: "Final accounts show the results and the financial position of a business. The Trading Account calculates gross profit, the Profit & Loss Account calculates net profit, and the Balance Sheet shows assets, liabilities and capital on a particular date.",
         terms: [
@@ -157,6 +235,37 @@ const SUBJECTS = {
         ]
       },
       {
+        title: "Adjustments: Outstanding, Prepaid, Accrued & Unearned",
+        explain: "Under the accrual concept, the P&L Account must show only the expenses and incomes that belong to the current year, whether or not the cash has been paid or received. So at the year end, expenses and incomes are adjusted. Each adjustment affects two places: the P&L Account and the balance sheet.",
+        terms: [
+          "<b>Outstanding expense</b> (due but not paid): add to the expense in the P&L; show as a current liability. Entry: Expense A/c Dr, To Outstanding Expense A/c",
+          "<b>Prepaid expense</b> (paid in advance): deduct from the expense in the P&L; show as a current asset. Entry: Prepaid Expense A/c Dr, To Expense A/c",
+          "<b>Accrued income</b> (earned but not received): add to the income in the P&L; show as a current asset. Entry: Accrued Income A/c Dr, To Income A/c",
+          "<b>Unearned income</b> (received in advance): deduct from the income in the P&L; show as a current liability. Entry: Income A/c Dr, To Income Received in Advance A/c",
+          "Memory tip: outstanding expenses and unearned income are liabilities; prepaid expenses and accrued income are assets"
+        ],
+        examples: [
+          { q: "Rent is ₹2,000 per month. Only ₹20,000 was paid during the year. Show the adjustment.", a: "Annual rent = 12 × 2,000 = ₹24,000, so ₹4,000 is outstanding. P&L A/c: rent <b>₹24,000</b> (20,000 + 4,000). Balance sheet: outstanding rent <b>₹4,000</b> as a current liability." },
+          { q: "On 1 October, insurance of ₹12,000 is paid for one year. The accounting year ends on 31 March. Show the adjustment.", a: "Only 6 months (October to March) belong to this year, which is ₹6,000. Prepaid insurance = <b>₹6,000</b> (a current asset). P&L A/c: insurance <b>₹6,000</b>." }
+        ]
+      },
+      {
+        title: "Bad Debts, Provisions & Reserves",
+        explain: "Some customers never pay. An amount that definitely cannot be recovered is a bad debt and is written off as a loss. Following prudence, a business also creates a provision for debts that may become bad in future. Provisions are charges against profit; reserves are parts of profit kept aside to strengthen the business.",
+        terms: [
+          "<b>Bad debts written off:</b> Bad Debts A/c Dr, To Debtor's A/c. Then transferred to the P&L A/c",
+          "<b>Bad debts recovered</b> (after being written off): Cash A/c Dr, To Bad Debts Recovered A/c (an income), because the debtor's account is already closed",
+          "<b>Provision for doubtful debts (PDD):</b> usually a % of debtors <b>after</b> deducting further bad debts. Shown in the balance sheet as a deduction from debtors",
+          "P&L charge = Bad debts (trial balance + further) + New provision − Old provision. If the result is negative, it is credited to the P&L A/c",
+          "<b>Provision:</b> a charge against profit for a known liability or loss whose amount is uncertain (e.g. depreciation, doubtful debts, tax). It is made even if there is a loss",
+          "<b>Reserve:</b> an appropriation of profit (e.g. general reserve, capital reserve, revenue reserve, secret reserve). It is made only when there is a profit"
+        ],
+        examples: [
+          { q: "Debtors ₹52,000; further bad debts ₹2,000; create a provision of 5% on debtors; old provision ₹1,500. Find the P&L charge and the debtors shown in the balance sheet.", a: "New provision = 5% of (52,000 − 2,000) = ₹2,500. P&L charge = 2,000 + 2,500 − 1,500 = <b>₹3,000</b>. Balance sheet: debtors 52,000 − 2,000 − 2,500 = <b>₹47,500</b>." },
+          { q: "Is depreciation a provision or a reserve?", a: "A <b>provision</b>. It is a charge against profit and must be made whether the business earns a profit or not." }
+        ]
+      },
+      {
         title: "Inventory & Bills of Exchange",
         explain: "Inventory (stock) must be valued correctly because it affects both profit and the balance sheet. A bill of exchange is a written, unconditional order by one person (the drawer) to another (the drawee) to pay a fixed amount to a specified person (the payee).",
         terms: [
@@ -168,6 +277,26 @@ const SUBJECTS = {
         examples: [
           { q: "Bought 100 units @ ₹10, then 100 units @ ₹12. Sold 150 units. Value the closing stock under FIFO.", a: "The first 150 units sold are 100 @ ₹10 and 50 @ ₹12. The 50 units left were bought @ ₹12, so closing stock = 50 × 12 = <b>₹600</b>" },
           { q: "A bill is dated 1 January and payable 2 months after date. What is the due date?", a: "1 January + 2 months = 1 March, + 3 days of grace = <b>4 March</b>" }
+        ]
+      },
+      {
+        title: "Basics: NPOs, Incomplete Records & Company Accounts",
+        explain: "These are large chapters, but SMAT questions are likely to test only the basic ideas. Not-for-profit organisations (clubs, schools, charities) exist to serve their members or society, not to earn profit. Incomplete records are kept by small traders who don't follow full double entry. Companies raise capital by issuing shares.",
+        terms: [
+          "<b>Receipts & Payments A/c</b> (NPO): a summary of cash and bank (a real account). It starts with the opening cash balance and includes capital and revenue items of any year",
+          "<b>Income & Expenditure A/c</b> (NPO): like a P&L (a nominal account). It includes only revenue items of the current year. The result is a <b>surplus</b> (income more than expenditure) or a <b>deficit</b>. The NPO's capital is called the <b>capital fund</b>",
+          "Legacies and donations for a specific purpose are capitalised (not treated as income)",
+          "<b>Incomplete records (single entry system):</b> usually only cash and personal accounts are kept. Profit is found using a statement of affairs: Capital = Assets − Liabilities",
+          "Profit = Closing capital − Opening capital + Drawings − Additional capital introduced",
+          "<b>Company:</b> share capital is divided into equity and preference shares. Stages: authorised, issued, subscribed, called-up and paid-up capital",
+          "Shares can be issued at par or at a premium (the premium is credited to the Securities Premium A/c). Issue at a discount is not allowed under the Companies Act, 2013 (except sweat equity shares)",
+          "<b>Forfeiture:</b> shares are cancelled for non-payment of calls; the amount already received is credited to the Share Forfeiture A/c",
+          "Debenture holders are creditors (they get interest); shareholders are owners (they get dividends)"
+        ],
+        examples: [
+          { q: "A club received ₹50,000 as subscriptions this year, including ₹4,000 for last year and ₹3,000 for next year. ₹2,000 for this year is still due. What subscription income goes to the Income & Expenditure A/c?", a: "50,000 − 4,000 − 3,000 + 2,000 = <b>₹45,000</b>" },
+          { q: "Opening capital ₹80,000; closing capital ₹1,00,000; drawings ₹15,000; additional capital ₹10,000. Find the profit.", a: "1,00,000 − 80,000 + 15,000 − 10,000 = <b>₹25,000</b>" },
+          { q: "1,000 shares of ₹10 each are issued at ₹12 each, with the full amount received. Show the entry (simplified).", a: "Bank A/c Dr ₹12,000<br>&nbsp;&nbsp;&nbsp;To Share Capital A/c ₹10,000<br>&nbsp;&nbsp;&nbsp;To Securities Premium A/c ₹2,000<br>(Being 1,000 shares of ₹10 each issued at ₹12.) In practice, the money is usually received in stages: application, allotment and calls." }
         ]
       }
     ],
@@ -186,7 +315,24 @@ const SUBJECTS = {
       { q: "Which of these is a real account?", options: ["Rent A/c", "Furniture A/c", "Ram's A/c", "Commission Received A/c"], answer: 1, explain: "Real accounts relate to assets. Furniture is an asset." },
       { q: "Under FIFO, closing stock is valued at:", options: ["The earliest purchase prices", "The latest purchase prices", "The average price", "The selling price"], answer: 1, explain: "The oldest goods are sold first, so the remaining goods are the most recently purchased ones." },
       { q: "The person who draws (makes) a bill of exchange is the:", options: ["Drawee", "Payee", "Drawer", "Endorsee"], answer: 2, explain: "The drawer makes the bill; the drawee accepts it; the payee receives the payment." },
-      { q: "'Anticipate no profit, but provide for all possible losses' describes:", options: ["Consistency", "Materiality", "Prudence (conservatism)", "Full disclosure"], answer: 2, explain: "This is the prudence (conservatism) convention." }
+      { q: "'Anticipate no profit, but provide for all possible losses' describes:", options: ["Consistency", "Materiality", "Prudence (conservatism)", "Full disclosure"], answer: 2, explain: "This is the prudence (conservatism) convention." },
+      { q: "Credit purchase of goods for resale is recorded in the:", options: ["Cash book", "Purchases book", "Journal proper", "Sales book"], answer: 1, explain: "The purchases book records only credit purchases of goods meant for resale." },
+      { q: "Furniture bought on credit is recorded in the:", options: ["Purchases book", "Cash book", "Journal proper", "Bills payable book"], answer: 2, explain: "Furniture is an asset, not goods for resale, so a credit purchase of furniture goes to the journal proper." },
+      { q: "The sales book was overcast by ₹1,000. The rectification entry is:", options: ["Suspense A/c Dr, To Sales A/c", "Sales A/c Dr, To Suspense A/c", "Sales A/c Dr, To Debtors A/c", "Debtors A/c Dr, To Sales A/c"], answer: 1, explain: "Sales A/c was credited ₹1,000 too much, so it is debited. It is a one-sided error, so the other side goes to the suspense account." },
+      { q: "A trial balance shows debits of ₹75,000 and credits of ₹74,200. The suspense account will show:", options: ["A debit balance of ₹800", "A credit balance of ₹800", "A debit balance of ₹1,49,200", "No balance"], answer: 1, explain: "The credit side is short by ₹800, so the suspense account is placed on the credit side." },
+      { q: "Wages paid for installing a new machine are:", options: ["Revenue expenditure", "Capital expenditure", "Deferred revenue expenditure", "A capital receipt"], answer: 1, explain: "Installation costs are part of the cost of the machine, so they are capital expenditure." },
+      { q: "Which of these is a capital receipt?", options: ["Sale of goods", "Commission received", "Loan taken from a bank", "Interest received"], answer: 2, explain: "A loan does not arise from normal business operations, so it is a capital receipt." },
+      { q: "Under AS 1, the fundamental accounting assumptions are:", options: ["Prudence, materiality, substance over form", "Going concern, consistency, accrual", "Business entity, money measurement, cost", "Matching, realisation, dual aspect"], answer: 1, explain: "AS 1 lists going concern, consistency and accrual as the fundamental accounting assumptions." },
+      { q: "A pending lawsuit against a company, whose outcome is uncertain, is a:", options: ["Current liability", "Provision", "Contingent liability", "Reserve"], answer: 2, explain: "It is a possible obligation depending on an uncertain future event, so it is disclosed as a note (contingent liability)." },
+      { q: "Debtors are ₹40,000. A provision for doubtful debts of 5% is to be created. The provision is:", options: ["₹2,000", "₹4,000", "₹200", "₹1,000"], answer: 0, explain: "5% of ₹40,000 = ₹2,000." },
+      { q: "A reserve is:", options: ["A charge against profit", "An appropriation of profit", "A liability to outsiders", "An expense"], answer: 1, explain: "A reserve is kept aside out of profit. A provision is a charge against profit." },
+      { q: "Bad debts recovered (written off in an earlier year) are credited to:", options: ["The debtor's personal account", "Bad Debts Recovered A/c", "Provision for Doubtful Debts A/c", "Capital A/c"], answer: 1, explain: "The debtor's account was closed when the debt was written off, so the recovery is credited to Bad Debts Recovered A/c, an income." },
+      { q: "Annual rent is ₹36,000, but only ₹33,000 has been paid. Outstanding rent is:", options: ["₹3,000", "₹33,000", "₹36,000", "₹6,000"], answer: 0, explain: "36,000 − 33,000 = ₹3,000. It is added to rent in the P&L and shown as a current liability." },
+      { q: "Income received in advance is shown in the balance sheet as a:", options: ["Current asset", "Current liability", "Fixed asset", "Part of capital"], answer: 1, explain: "The business still owes the service for that income, so it is a current liability." },
+      { q: "In a not-for-profit organisation, the excess of income over expenditure is called:", options: ["Net profit", "Surplus", "Gross profit", "Capital fund"], answer: 1, explain: "The Income & Expenditure A/c shows a surplus (or a deficit), not a profit." },
+      { q: "Opening capital ₹50,000, closing capital ₹70,000, drawings ₹10,000, no additional capital. Profit is:", options: ["₹20,000", "₹30,000", "₹10,000", "₹80,000"], answer: 1, explain: "70,000 − 50,000 + 10,000 = ₹30,000." },
+      { q: "Under the Companies Act, 2013, shares generally cannot be issued:", options: ["At par", "At a premium", "At a discount", "For cash"], answer: 2, explain: "Issue of shares at a discount is not allowed, except for sweat equity shares." },
+      { q: "The premium received on the issue of shares is credited to:", options: ["Share Capital A/c", "Securities Premium A/c", "P&L A/c", "General Reserve"], answer: 1, explain: "The extra amount over face value is credited to the Securities Premium A/c." }
     ],
     flashcards: [
       { q: "Golden rule for a personal account?", a: "Debit the receiver, credit the giver." },
@@ -196,7 +342,17 @@ const SUBJECTS = {
       { q: "What is the ledger also called?", a: "The principal book of accounts." },
       { q: "Formula for SLM depreciation?", a: "(Cost − Scrap value) ÷ Useful life" },
       { q: "Formula for cost of goods sold?", a: "Opening stock + Purchases + Direct expenses − Closing stock" },
-      { q: "Name the three parties to a bill of exchange.", a: "Drawer, drawee and payee." }
+      { q: "Name the three parties to a bill of exchange.", a: "Drawer, drawee and payee." },
+      { q: "What does the purchases book record?", a: "Only credit purchases of goods meant for resale." },
+      { q: "What is a suspense account?", a: "A temporary account that holds the trial balance difference until the errors are found and corrected." },
+      { q: "Which errors are rectified through the suspense account?", a: "One-sided errors (affecting only one account), such as wrong totalling or posting to one side only." },
+      { q: "Capital vs revenue expenditure?", a: "Capital: benefit lasts more than one year (an asset). Revenue: benefit used up within the year (an expense)." },
+      { q: "Fundamental accounting assumptions (AS 1)?", a: "Going concern, consistency and accrual." },
+      { q: "What is a contingent liability?", a: "A possible obligation that depends on an uncertain future event. It is shown as a note, not recorded." },
+      { q: "Provision vs reserve?", a: "A provision is a charge against profit; a reserve is an appropriation of profit." },
+      { q: "Treatment of outstanding and prepaid expenses?", a: "Outstanding: add to the expense, show as a current liability. Prepaid: deduct from the expense, show as a current asset." },
+      { q: "Profit under the statement of affairs method?", a: "Closing capital − Opening capital + Drawings − Additional capital." },
+      { q: "Receipts & Payments A/c vs Income & Expenditure A/c?", a: "R&P: a summary of cash (real account, all receipts and payments). I&E: like a P&L (nominal account, only revenue items of the current year)." }
     ],
     cases: [
       {
