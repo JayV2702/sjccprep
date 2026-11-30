@@ -12,12 +12,37 @@ function defaultState() {
 function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORE_KEY));
-    return Object.assign(defaultState(), saved || {});
+    return migrateTopicKeys(Object.assign(defaultState(), saved || {}));
   } catch (e) {
     return defaultState();
   }
 }
 function saveState(s) { localStorage.setItem(STORE_KEY, JSON.stringify(s)); }
+
+/* ---------- Topic progress is saved by topic name, so adding new topics never mixes up saved progress ---------- */
+function topicKey(key, t) { return key + "::" + t.n; }
+
+/* The Accounting topic list as it was before the new topics were added (used once to move old saved progress) */
+const OLD_ACCOUNTING_TOPICS = [
+  "Introduction to Accounting", "Accounting Principles", "Accounting Equation", "Debit and Credit",
+  "Journal Entries", "Ledger", "Trial Balance", "Cash Book", "Bank Reconciliation", "Depreciation",
+  "Inventory", "Final Accounts", "Bills of Exchange", "Partnership Accounts"
+];
+
+/* Converts progress saved the old way (by position number) to the new way (by topic name) */
+function migrateTopicKeys(s) {
+  Object.keys(s.topics).forEach(oldKey => {
+    const m = oldKey.match(/^(\w+)::(\d+)$/);
+    if (!m) return;
+    const subject = m[1], i = Number(m[2]);
+    let name = null;
+    if (subject === "accounting") name = OLD_ACCOUNTING_TOPICS[i];
+    else if (SUBJECTS[subject] && SUBJECTS[subject].topics[i]) name = SUBJECTS[subject].topics[i].n;
+    if (name && s.topics[subject + "::" + name] == null) s.topics[subject + "::" + name] = s.topics[oldKey];
+    delete s.topics[oldKey];
+  });
+  return s;
+}
 
 /* ---------- Helpers ---------- */
 function esc(text) {
@@ -71,8 +96,8 @@ function refreshPoints() {
 function subjectStats(key, s) {
   const topics = SUBJECTS[key].topics;
   let mastered = 0, high = 0, highDone = 0;
-  topics.forEach((t, i) => {
-    const st = s.topics[key + "::" + i];
+  topics.forEach(t => {
+    const st = s.topics[topicKey(key, t)];
     if (st === "mastered") mastered++;
     if (t.p === "HIGH") {
       high++;
@@ -112,7 +137,7 @@ function renderDashboard() {
   const cards = keys.map(k => {
     const sub = SUBJECTS[k], st = subjectStats(k, s);
     const pct = Math.round(st.mastered / st.total * 100);
-    const best = s.quizBest[k] != null ? s.quizBest[k] + " / " + sub.mcqs.length : "not taken";
+    const best = s.quizBest[k] != null ? s.quizBest[k] + " / " + Math.min(15, sub.mcqs.length) : "not taken";
     return `<a class="subject-card" href="${k}.html" style="--c:${sub.color}">
       <div class="icon">${sub.icon}</div>
       <h3>${sub.name} ${st.complete ? '<span class="badge done">Complete</span>' : ""}</h3>
@@ -345,18 +370,19 @@ function renderSolve(sub, panel) {
   draw();
 }
 
-/* Quiz */
+/* Quiz (15 random questions per attempt, like one SMAT section) */
 function renderQuizStart(key, sub, panel) {
   const s = loadState();
-  const best = s.quizBest[key] != null ? s.quizBest[key] + " / " + sub.mcqs.length : "not taken yet";
+  const size = Math.min(15, sub.mcqs.length);
+  const best = s.quizBest[key] != null ? s.quizBest[key] + " / " + size : "not taken yet";
   panel.innerHTML = `<div class="card">
     <h3>⏱️ ${sub.name} Quiz</h3>
-    <p>${sub.mcqs.length} questions in random order · ${sub.mcqs.length} minutes · No negative marking · +10 points per correct answer</p>
+    <p>${size} questions picked at random from ${sub.mcqs.length} · ${size} minutes · No negative marking · +10 points per correct answer</p>
     <p class="hint">Your best score: ${best}</p>
     <button class="btn" id="startQuiz">Start quiz</button>
   </div>`;
   panel.querySelector("#startQuiz").addEventListener("click", () => {
-    runTest(panel, shuffle(sub.mcqs), sub.mcqs.length, (score) => {
+    runTest(panel, shuffle(sub.mcqs).slice(0, size), size, (score) => {
       addPoints(score * 10);
       const st = loadState();
       if (st.quizBest[key] == null || score > st.quizBest[key]) {
@@ -508,7 +534,7 @@ function renderProgress(key, sub, panel) {
       groupRow = `<tr class="group"><td colspan="4">${t.g}</td></tr>`;
       lastGroup = t.g;
     }
-    const st = s.topics[key + "::" + i] || "not";
+    const st = s.topics[topicKey(key, t)] || "not";
     return groupRow + `<tr>
       <td><b>${t.n}</b></td>
       <td>${t.d}</td>
@@ -540,7 +566,7 @@ function renderProgress(key, sub, panel) {
 
   panel.querySelectorAll("select.status").forEach(sel => sel.addEventListener("change", () => {
     const st = loadState();
-    st.topics[key + "::" + sel.dataset.i] = sel.value;
+    st.topics[topicKey(key, sub.topics[sel.dataset.i])] = sel.value;
     saveState(st);
     sel.className = "status " + sel.value;
     updateSummary();
